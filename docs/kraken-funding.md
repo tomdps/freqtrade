@@ -1,14 +1,14 @@
 # Kraken continuous funding
 
 This fork starts from Freqtrade 2026.8. The local package version
-`2026.8+kraken.12` identifies its funding and native fill corrections. The patch
+`2026.8+kraken.13` identifies its funding and native fill corrections. The patch
 targets backtesting and dry-run accounting; it has not been reconciled against
 a live account ledger.
 
 This line also carries upstream security fixes for nested credential and token
 redaction, nested dry-run credential removal, API signing-secret redaction and
 Telegram manual-button authorization. It requires certifi 2026.10.19 and filelock
-4.2.1 or newer. CCXT 4.5.90 permits the corrected certificate bundle. Explicit
+4.3.0 or newer. CCXT 4.5.90 permits the corrected certificate bundle. Explicit
 sensitive output remains available; unset values remain unset.
 
 The HTTP client requires aiohttp 3.14.4 or newer to keep shared cookies marked
@@ -21,6 +21,11 @@ This release also follows upstream's local file restrictions. A RemotePairList's
 list of trading pairs can read and write local files within the user-data directory.
 FreqAI creates model directories below the models directory using its existing
 path check.
+
+Release requirements pin filelock 4.3.2 to include upstream's fixes for lock
+ownership, cleanup and timeout handling
+in shared directories. See the [filelock release notes](https://github.com/tox-dev/filelock/releases/tag/4.3.0)
+and [native Unix lock advisory](https://github.com/tox-dev/filelock/security/advisories/GHSA-386w-3w6q-9c53).
 
 Kraken's linear perpetual contracts accrue funding continuously. Each hourly
 rate applies from its timestamp until the next hour, and only the time actually

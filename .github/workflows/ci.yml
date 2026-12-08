@@ -52,3 +52,7 @@ jobs:
             tests/test_configuration.py tests/rpc/test_rpc_telegram.py \
             tests/test_dependency_security.py tests/plugins/test_remotepairlist.py \
             tests/freqai/test_freqai_datakitchen.py::test_model_setup_creates_valid_model_directory
+      - name: Offline file-lock regression test
+        run: |
+          pytest -q --timeout=30 --disable-socket --allow-unix-socket \
+            tests/optimize/test_hyperopt.py::test_start_filelock

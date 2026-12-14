@@ -1,6 +1,6 @@
 """Freqtrade bot"""
 
-__version__ = "2026.8+kraken.13"
+__version__ = "2026.8+kraken.14"
 
 if "dev" in __version__:
     from pathlib import Path
